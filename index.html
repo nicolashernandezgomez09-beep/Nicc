@@ -1,0 +1,520 @@
+# <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retos Matemáticos PRO+</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#07111a,#0f2027,#203a43);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* POPUP */
+
+#popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.88);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:5000;
+}
+
+.popup-box{
+    width:85%;
+    max-width:500px;
+    background:linear-gradient(135deg,#07111a,#0f2027,#203a43);
+    border-radius:25px;
+    padding:40px 30px;
+    text-align:center;
+
+    box-shadow:
+    0 0 20px #00e5ff,
+    0 0 40px #00e5ff,
+    0 0 80px #00e5ff;
+
+    animation:zoom 1s ease;
+}
+
+@keyframes zoom{
+
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+.popup-box h1{
+    color:#00e5ff;
+    font-size:42px;
+    margin-bottom:20px;
+
+    text-shadow:
+    0 0 5px #00e5ff,
+    0 0 15px #00e5ff,
+    0 0 30px #00e5ff;
+}
+
+.popup-box p{
+    font-size:24px;
+    line-height:1.5;
+    margin-bottom:30px;
+}
+
+.popup-box button{
+    padding:15px 35px;
+    border:none;
+    border-radius:15px;
+    background:#00e5ff;
+    color:black;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* TEXTO EN MOVIMIENTO */
+
+.marquee-top,
+.marquee-bottom{
+    position:fixed;
+    width:100%;
+    background:black;
+    color:#ff2d2d;
+    padding:7px;
+    font-weight:bold;
+    z-index:999;
+    white-space:nowrap;
+    overflow:hidden;
+    box-shadow:0 0 15px red;
+}
+
+.marquee-top{
+    top:0;
+}
+
+.marquee-bottom{
+    bottom:0;
+}
+
+.marquee-text{
+    display:inline-block;
+    padding-left:100%;
+    animation:mover 18s linear infinite;
+
+    text-shadow:
+    0 0 5px red,
+    0 0 10px red,
+    0 0 20px red,
+    0 0 40px red;
+}
+
+@keyframes mover{
+
+    0%{
+        transform:translateX(0%);
+    }
+
+    100%{
+        transform:translateX(-100%);
+    }
+
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:90px 20px 40px;
+}
+
+header h1{
+    font-size:45px;
+    color:#00e5ff;
+
+    text-shadow:
+    0 0 5px #00e5ff,
+    0 0 10px #00e5ff,
+    0 0 20px #00e5ff,
+    0 0 40px #00e5ff;
+}
+
+header p{
+    margin-top:15px;
+    font-size:22px;
+}
+
+/* CONTENEDOR */
+
+.contenedor{
+    width:90%;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+/* TARJETAS */
+
+.tarjeta{
+    background:rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:25px;
+    transition:0.4s;
+    backdrop-filter:blur(6px);
+
+    box-shadow:
+    0 0 10px rgba(0,229,255,0.3),
+    0 0 25px rgba(0,229,255,0.2);
+}
+
+.tarjeta:hover{
+    transform:translateY(-8px) scale(1.03);
+
+    box-shadow:
+    0 0 20px #00e5ff,
+    0 0 40px #00e5ff;
+}
+
+.tarjeta h2{
+    color:#00e5ff;
+    font-size:34px;
+    margin-bottom:15px;
+
+    text-shadow:
+    0 0 5px #00e5ff,
+    0 0 15px #00e5ff;
+}
+
+.tarjeta p{
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+/* BOTONES */
+
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:15px;
+    background:#00e5ff;
+    color:black;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+
+    box-shadow:
+    0 0 10px #00e5ff,
+    0 0 20px #00e5ff;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    margin-top:-5px;
+    margin-bottom:90px;
+    padding:40px;
+
+    font-size:65px;
+    font-weight:bold;
+
+    color:#ff2d2d;
+
+    text-shadow:
+    0 0 5px red,
+    0 0 10px red,
+    0 0 20px red,
+    0 0 40px red,
+    0 0 80px red;
+}
+
+@media(max-width:700px){
+
+    header h1{
+        font-size:35px;
+    }
+
+    footer{
+        font-size:50px;
+    }
+
+    .tarjeta h2{
+        font-size:28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+
+<div id="popup">
+
+    <div class="popup-box">
+
+        <h1>✨ Bienvenido ✨</h1>
+
+        <p>
+            Esta página está hecha para aprender cosas nuevas 📚🧠
+        </p>
+
+        <button onclick="cerrarPopup()">
+            Entrar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- TEXTO SUPERIOR -->
+
+<div class="marquee-top">
+    <div class="marquee-text">
+        ⚠ DERECHOS DE AUTOR PARA NICOLAS HERNANDEZ GOMEZ ⚠ DERECHOS DE AUTOR PARA NICOLAS HERNANDEZ GOMEZ ⚠
+    </div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>
+        INSTITUCIÓN EDUCATIVA <br>
+        PRESBÍTERO ANTONIO BERNAL
+    </h1>
+
+    <p>
+        Aprende • Practica • Domina
+    </p>
+
+</header>
+
+<!-- TARJETAS -->
+
+<div class="contenedor">
+
+    <div class="tarjeta">
+        <h2>📐 Perímetros y Áreas</h2>
+        <p>Calcula terrenos, cercas, áreas y perímetros.</p>
+        <button onclick="mostrarProblema('Perímetros y áreas')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>🔢 Cuadrados Mágicos</h2>
+        <p>Completa cuadrados donde todas las filas suman igual.</p>
+        <button onclick="mostrarProblema('Cuadrados mágicos')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>🔺 Triángulo Mágico</h2>
+        <p>Organiza números para completar el reto.</p>
+        <button onclick="mostrarProblema('Triángulo mágico')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>📏 Teorema de Pitágoras</h2>
+        <p>Encuentra la hipotenusa y los lados.</p>
+        <button onclick="mostrarProblema('Pitágoras')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>🧩 Sudoku</h2>
+        <p>Completa el tablero sin repetir números.</p>
+        <button onclick="mostrarProblema('Sudoku')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>➕ Sumas Mágicas</h2>
+        <p>Encuentra combinaciones correctas.</p>
+        <button onclick="mostrarProblema('Sumas mágicas')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>➖ Números Enteros</h2>
+        <p>Practica positivos y negativos.</p>
+        <button onclick="mostrarProblema('Números enteros')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>🍕 Fracciones</h2>
+        <p>Aprende operaciones con fracciones.</p>
+        <button onclick="mostrarProblema('Fracciones')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>📦 Conversión de Unidades</h2>
+        <p>Convierte metros, kilos, litros y más.</p>
+        <button onclick="mostrarProblema('Conversión')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>💯 Porcentajes y Descuentos</h2>
+        <p>Calcula descuentos y porcentajes fácilmente.</p>
+        <button onclick="mostrarProblema('Porcentajes')">Entrar</button>
+    </div>
+
+    <div class="tarjeta">
+        <h2>📊 Gráficos Estadísticos</h2>
+        <p>Interpreta tablas y gráficas.</p>
+        <button onclick="mostrarProblema('Gráficos')">Entrar</button>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    🔥 by Nicc 🔥
+</footer>
+
+<!-- TEXTO INFERIOR -->
+
+<div class="marquee-bottom">
+    <div class="marquee-text">
+        ⚠ DERECHOS DE AUTOR PARA NICOLAS HERNANDEZ GOMEZ ⚠ DERECHOS DE AUTOR PARA NICOLAS HERNANDEZ GOMEZ ⚠
+    </div>
+</div>
+
+<script>
+
+/* CERRAR POPUP */
+
+function cerrarPopup(){
+
+    document.getElementById("popup").style.display = "none";
+
+}
+
+/* PROBLEMAS */
+
+const problemas = {
+
+"Perímetros y áreas":[
+"Un terreno rectangular mide 20m de largo y 15m de ancho. ¿Cuál es su área?",
+"Una cancha cuadrada tiene lados de 12m. ¿Cuál es su perímetro?",
+"Un jardín mide 8m x 5m. ¿Cuántos metros cuadrados tiene?",
+"Un corral triangular tiene lados de 5m, 7m y 9m. ¿Cuál es su perímetro?",
+"Una piscina rectangular mide 10m x 6m. ¿Cuál es su área?"
+],
+
+"Cuadrados mágicos":[
+"Completa el cuadrado mágico para que todas las filas sumen 15.",
+"Encuentra el número faltante en el cuadrado mágico.",
+"Organiza los números del 1 al 9 correctamente.",
+"¿Qué número falta para completar la diagonal?",
+"Completa las columnas para que todas sumen igual."
+],
+
+"Triángulo mágico":[
+"Ubica números del 1 al 6 para que cada lado sume 10.",
+"Encuentra el número faltante del triángulo.",
+"Completa el triángulo sin repetir números.",
+"Cada lado debe sumar 12. ¿Qué número falta?",
+"Organiza los números correctamente."
+],
+
+"Pitágoras":[
+"Un triángulo tiene lados 3 y 4. ¿Cuál es la hipotenusa?",
+"Si la hipotenusa mide 13 y un lado 5, ¿cuál es el otro lado?",
+"Calcula la hipotenusa de lados 8 y 15.",
+"Un lado mide 9 y la hipotenusa 15. ¿Cuánto mide el otro lado?",
+"Calcula el lado faltante del triángulo."
+],
+
+"Sudoku":[
+"Completa la fila sin repetir números.",
+"¿Qué número falta en la columna?",
+"Completa el cuadro 3x3 correctamente.",
+"Encuentra el número correcto para la casilla vacía.",
+"No repitas números del 1 al 9."
+],
+
+"Sumas mágicas":[
+"¿Qué números suman 20?",
+"Completa la suma mágica correctamente.",
+"Encuentra dos números que den 50.",
+"¿Qué número falta para completar 100?",
+"Completa la operación correctamente."
+],
+
+"Números enteros":[
+"¿Cuánto es -5 + 12?",
+"Resuelve: -20 + 8",
+"¿Cuál es el resultado de 15 - 22?",
+"Resuelve: -8 - 10",
+"¿Cuánto es 25 + (-13)?"
+],
+
+"Fracciones":[
+"¿Cuánto es 1/2 + 1/4?",
+"Resuelve: 3/5 + 2/5",
+"¿Cuál es el resultado de 4/8 simplificado?",
+"Resuelve: 5/6 - 1/6",
+"Multiplica: 2/3 × 3/4"
+],
+
+"Conversión":[
+"Convierte 2 metros a centímetros.",
+"¿Cuántos gramos hay en 5kg?",
+"Convierte 3 litros a mililitros.",
+"¿Cuántos minutos hay en 2 horas?",
+"Convierte 5000m a kilómetros."
+],
+
+"Porcentajes":[
+"¿Cuál es el 20% de 500?",
+"Si una camisa vale 100 y tiene 30% de descuento, ¿cuánto cuesta?",
+"Calcula el 15% de 200.",
+"¿Cuánto es el 50% de 80?",
+"Un producto cuesta 400 y tiene 10% de descuento. ¿Precio final?"
+],
+
+"Gráficos":[
+"¿Cuál barra tiene mayor valor?",
+"Observa la gráfica y responde cuál es el dato menor.",
+"¿Qué representa el eje X?",
+"¿Cuál es el promedio mostrado?",
+"Interpreta los datos de la gráfica."
+]
+
+};
+
+function mostrarProblema(tipo){
+
+let lista = problemas[tipo];
+
+let numero = Math.floor(Math.random()*lista.length);
+
+alert(lista[numero]);
+
+}
+
+</script>
+
+</body>
+</html>
